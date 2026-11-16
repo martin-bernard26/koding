@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul Ilmu Komputer: Representasi Data, Transmisi Data, Perangkat Keras</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--fg:#1d2433;--mut:#5b6578;--ac:#2f5fd0;--ac2:#e8eefc;--bd:#dde2ee;--ok:#1b8a4b;--no:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--card:#1b2130;--fg:#e8ecf5;--mut:#9aa6bd;--ac:#7ea3ff;--ac2:#25304a;--bd:#2c3550;--ok:#4cd08a;--no:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#12161f;--card:#1b2130;--fg:#e8ecf5;--mut:#9aa6bd;--ac:#7ea3ff;--ac2:#25304a;--bd:#2c3550;--ok:#4cd08a;--no:#ff7b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:900px;margin:auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+header p{margin:0;color:var(--mut)}
+nav{max-width:900px;margin:auto;padding:8px 16px}
+.bab{font-weight:700;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:8px auto 40px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
+h2{margin:0 0 4px;font-size:1.3rem}
+h3{margin:18px 0 6px;font-size:1.05rem;color:var(--ac)}
+.tag{color:var(--mut);font-size:.85rem;margin-bottom:10px}
+ul{padding-left:20px;margin:6px 0}
+.box{background:var(--ac2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--bd);padding:6px 10px;text-align:left}
+th{background:var(--ac2)}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);max-width:100%}
+button.b{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+code,.out{font-family:ui-monospace,Menlo,Consolas,monospace}
+.out{margin-top:8px;word-break:break-all}
+.q{margin-top:10px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.q button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.q button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+.pn{display:flex;justify-content:space-between;margin-top:18px;gap:8px}
+.pn button{background:var(--ac2);color:var(--fg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+.pn button:disabled{opacity:.4;cursor:default}
+</style></head><body>
+<header><h1>Modul Ilmu Komputer</h1><p>Representasi Data · Transmisi Data · Perangkat Keras</p></header>
+<nav id="nav"></nav>
+<main><div class="card" id="c"></div></main>
+<script>
+const T=[
+{id:"1-1",b:0,t:"1.1 Sistem Bilangan",w:"bin",h:`
+<h3>Tujuan Belajar</h3><ul><li>Mengonversi bilangan desimal, biner, dan heksadesimal.</li><li>Menjelaskan penjumlahan biner, overflow, dan pergeseran logika.</li><li>Memahami komplemen dua untuk bilangan negatif.</li></ul>
+<h3>Konsep Utama</h3>
+<p>Komputer memakai <b>biner</b> (basis 2) karena rangkaian elektronik hanya punya dua keadaan: hidup (1) dan mati (0). Manusia memakai <b>desimal</b> (basis 10), dan <b>heksadesimal</b> (basis 16, digit 0–9 dan A–F) dipakai sebagai penulisan ringkas biner: 1 digit heksa = 4 bit.</p>
+<div class="tbl"><table><tr><th>Nilai tempat</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><th>Contoh 0010 1101</th><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table></div>
+<p>32 + 8 + 4 + 1 = <b>45</b>; heksa = <code>2D</code>.</p>
+<h3>Penjumlahan Biner &amp; Overflow</h3>
+<p>Aturan: 0+0=0, 0+1=1, 1+1=10 (tulis 0, simpan 1), 1+1+1=11. Jika hasil membutuhkan lebih banyak bit daripada register (mis. 8 bit), terjadi <b>overflow</b>.</p>
+<h3>Pergeseran Logika</h3>
+<p>Geser kiri 1 posisi = dikali 2; geser kanan 1 posisi = dibagi 2 (pembulatan ke bawah). Bit yang keluar hilang dan bit kosong diisi 0.</p>
+<h3>Komplemen Dua</h3>
+<p>Bit paling kiri bernilai −128 (pada 8 bit). Cara negatif: balik semua bit, lalu tambah 1. Contoh −5: 0000 0101 → 1111 1010 → <code>1111 1011</code>.</p>
+<h3>Coba Sendiri: Konverter</h3>
+<input id="bn" type="number" min="0" max="65535" value="45"> <button class="b" id="bg">Konversi</button><div class="out" id="bo"></div>`,
+q:["Nilai desimal dari biner 0001 1010 adalah...",["24","26","28","30"],1]},
+{id:"1-2",b:0,t:"1.2 Teks, Suara, dan Gambar",w:"img",h:`
+<h3>Teks</h3><p>Setiap karakter diberi kode angka. <b>ASCII</b> memakai 7 bit (128 karakter) sehingga terbatas pada huruf Latin. <b>Unicode</b> memakai hingga 32 bit dan mencakup aksara dunia, emoji, dan simbol.</p>
+<h3>Suara</h3><p>Gelombang suara analog diukur berkala (<b>sampling</b>). <b>Laju sampel</b> (Hz) = jumlah sampel per detik; <b>resolusi sampel</b> = jumlah bit per sampel. Keduanya makin tinggi, kualitas makin baik dan file makin besar.</p>
+<div class="box">Ukuran file suara (bit) = laju sampel × resolusi × durasi (detik)</div>
+<h3>Gambar</h3><p>Gambar tersusun dari <b>piksel</b>. <b>Resolusi</b> = lebar × tinggi piksel. <b>Kedalaman warna</b> = bit per piksel (1 bit = 2 warna, 8 bit = 256 warna, 24 bit ≈ 16,7 juta warna). <b>Metadata</b> menyimpan info tambahan, mis. lebar, tinggi, kedalaman warna.</p>
+<div class="box">Ukuran file gambar (bit) = lebar × tinggi × kedalaman warna</div>
+<h3>Coba Sendiri: Kalkulator Gambar</h3>
+Lebar <input id="iw" type="number" value="1920" style="width:90px"> Tinggi <input id="ih" type="number" value="1080" style="width:90px"> Bit <input id="id" type="number" value="24" style="width:70px"> <button class="b" id="ig">Hitung</button><div class="out" id="io"></div>`,
+q:["Gambar 100×100 piksel dengan kedalaman 8 bit berukuran...",["10.000 bit","80.000 bit","800.000 bit","8.000 bit"],1]},
+{id:"1-3",b:0,t:"1.3 Penyimpanan Data dan Kompresi",h:`
+<h3>Satuan Penyimpanan</h3>
+<div class="tbl"><table><tr><th>Satuan</th><th>Isi</th></tr><tr><td>1 nibble</td><td>4 bit</td></tr><tr><td>1 byte</td><td>8 bit</td></tr><tr><td>1 kibibyte (KiB)</td><td>1024 byte</td></tr><tr><td>1 mebibyte (MiB)</td><td>1024 KiB</td></tr><tr><td>1 gibibyte (GiB)</td><td>1024 MiB</td></tr><tr><td>1 tebibyte (TiB)</td><td>1024 GiB</td></tr></table></div>
+<p>Untuk mengubah bit ke byte bagilah 8, lalu bagi 1024 untuk naik tiap satuan.</p>
+<h3>Kompresi</h3><p>Kompresi mengecilkan ukuran file agar hemat ruang dan cepat dikirim.</p>
+<ul><li><b>Lossless</b>: data asli dapat dipulihkan utuh (mis. RLE, PNG, ZIP). Cocok untuk teks dan program.</li><li><b>Lossy</b>: sebagian data dibuang permanen (mis. JPEG, MP3). Ukuran jauh lebih kecil, kualitas turun.</li></ul>
+<h3>Run-Length Encoding (RLE)</h3><p>Pengulangan data disimpan sebagai pasangan (jumlah, nilai). Contoh <code>AAAABBBCC</code> → <code>4A3B2C</code>.</p>
+<h3>Coba Sendiri: RLE</h3><input id="rt" value="AAAABBBCCD"> <button class="b" id="rg">Kompres</button><div class="out" id="ro"></div>`,
+w:"rle",q:["Kompresi yang membuang data secara permanen disebut...",["Lossless","Lossy","RLE","Enkripsi"],1]},
+{id:"2-1",b:1,t:"2.1 Jenis dan Metode Transmisi Data",h:`
+<h3>Paket Data</h3><p>Data dipecah menjadi <b>paket</b>. Setiap paket terdiri dari:</p><ul><li><b>Header</b>: alamat IP tujuan dan asal, nomor urut paket, ukuran paket.</li><li><b>Payload</b>: data yang dibawa.</li><li><b>Trailer</b>: penanda akhir paket dan kode deteksi galat.</li></ul>
+<h3>Packet Switching</h3><p>Tiap paket dapat menempuh rute berbeda lewat router, tiba tidak berurutan, lalu disusun ulang di tujuan berdasarkan nomor urut.</p>
+<h3>Metode Transmisi</h3>
+<div class="tbl"><table><tr><th>Serial</th><th>Paralel</th></tr><tr><td>Bit dikirim satu per satu lewat satu kabel</td><td>Beberapa bit sekaligus lewat beberapa kabel</td></tr><tr><td>Andal untuk jarak jauh, tidak ada skew</td><td>Cepat untuk jarak pendek, rawan skew di jarak jauh</td></tr></table></div>
+<h3>Arah Transmisi</h3><ul><li><b>Simpleks</b>: satu arah saja (mis. siaran radio).</li><li><b>Half-duplex</b>: dua arah bergantian (mis. walkie-talkie).</li><li><b>Full-duplex</b>: dua arah bersamaan (mis. telepon).</li></ul>
+<h3>USB</h3><p>Universal Serial Bus memakai transmisi serial, mudah dipasang, konektornya baku, dan dapat menyalurkan daya. Kekurangannya: kecepatan dan panjang kabel terbatas.</p>`,
+q:["Telepon yang memungkinkan dua orang bicara bersamaan memakai transmisi...",["Simpleks","Half-duplex","Full-duplex","Paralel"],2]},
+{id:"2-2",b:1,t:"2.2 Metode Deteksi Galat",w:"par",h:`
+<h3>Mengapa Perlu?</h3><p>Data bisa rusak saat transmisi karena gangguan, interferensi, atau kehilangan paket. Penerima harus bisa mendeteksinya.</p>
+<h3>Metode</h3><ul>
+<li><b>Bit paritas</b>: bit tambahan agar jumlah bit 1 genap (paritas genap) atau ganjil. Hanya mendeteksi, tidak memperbaiki; galat dua bit dapat lolos.</li>
+<li><b>Checksum</b>: pengirim menghitung nilai dari blok data dan mengirimkannya; penerima menghitung ulang dan membandingkan.</li>
+<li><b>Echo check</b>: penerima mengirim balik data, pengirim membandingkan dengan aslinya. Tidak bisa membedakan galat saat pergi atau pulang.</li>
+<li><b>Check digit</b>: digit tambahan hasil hitungan pada kode (ISBN, barcode) untuk menangkap salah ketik.</li>
+<li><b>ARQ</b> (Automatic Repeat Query): penerima mengirim ACK jika data benar, atau NACK; jika timeout habis tanpa ACK, pengirim mengirim ulang.</li></ul>
+<h3>Coba Sendiri: Paritas Genap</h3>
+Masukkan 7 bit: <input id="pi" value="1011001" maxlength="7" style="width:110px"> <button class="b" id="pg">Hitung</button><div class="out" id="po"></div>`,
+q:["Pada paritas genap, data 1101001 (4 bit '1') mendapat bit paritas...",["0","1","2","Tidak perlu"],0]},
+{id:"2-3",b:1,t:"2.3 Enkripsi Simetris dan Asimetris",w:"cae",h:`
+<h3>Konsep</h3><p><b>Enkripsi</b> mengacak data (<i>plaintext</i>) menjadi <i>ciphertext</i> memakai algoritma dan kunci, agar tidak terbaca pihak yang tidak berhak. Enkripsi tidak mencegah data disadap, tetapi membuatnya tak berguna.</p>
+<h3>Simetris</h3><p>Satu <b>kunci yang sama</b> dipakai untuk enkripsi dan dekripsi. Cepat, tetapi kunci harus dikirim dengan aman, dan ini titik lemahnya.</p>
+<h3>Asimetris</h3><p>Memakai sepasang kunci: <b>kunci publik</b> (dibagikan, untuk enkripsi) dan <b>kunci privat</b> (dirahasiakan, untuk dekripsi). Pengirim mengenkripsi dengan kunci publik penerima; hanya kunci privat penerima yang dapat membukanya. Lebih aman untuk berbagi, tetapi lebih lambat.</p>
+<div class="box">Contoh nyata: TLS/HTTPS memakai asimetris untuk bertukar kunci, lalu simetris untuk mengirim data.</div>
+<h3>Coba Sendiri: Sandi Caesar (Simetris)</h3>
+Teks <input id="ct" value="HALO DUNIA"> Kunci <input id="ck" type="number" value="3" style="width:70px"> <button class="b" id="ce">Enkripsi</button> <button class="b" id="cd">Dekripsi</button><div class="out" id="co"></div>`,
+q:["Kunci yang boleh disebarkan secara umum pada enkripsi asimetris adalah...",["Kunci privat","Kunci publik","Kunci simetris","Checksum"],1]},
+{id:"3-1",b:2,t:"3.1 Arsitektur Komputer",h:`
+<h3>Model Von Neumann</h3><p>Program dan data disimpan bersama di memori utama (RAM), dan CPU mengambil instruksi satu per satu.</p>
+<h3>Komponen CPU</h3><ul><li><b>ALU</b>: operasi aritmetika dan logika.</li><li><b>CU</b> (Control Unit): mengatur dan mengoordinasikan eksekusi instruksi.</li><li><b>Register</b>: memori sangat cepat di dalam CPU: <b>PC</b> (alamat instruksi berikutnya), <b>MAR</b> (alamat yang diakses), <b>MDR</b> (data yang dibaca/ditulis), <b>CIR</b> (instruksi sedang dieksekusi), <b>ACC</b> (hasil sementara ALU).</li><li><b>Bus</b>: jalur data, alamat, dan kontrol.</li></ul>
+<h3>Siklus Fetch–Decode–Execute</h3><ol><li><b>Fetch</b>: isi PC disalin ke MAR, instruksi dibaca ke MDR lalu CIR, PC bertambah 1.</li><li><b>Decode</b>: CU menafsirkan instruksi di CIR.</li><li><b>Execute</b>: instruksi dijalankan (mis. oleh ALU).</li></ol>
+<h3>Faktor Kinerja CPU</h3><ul><li><b>Jumlah inti (core)</b>: lebih banyak tugas paralel.</li><li><b>Kecepatan clock</b> (GHz): siklus per detik.</li><li><b>Ukuran cache</b>: memori cepat dekat CPU, mengurangi akses RAM.</li></ul>
+<h3>Sistem Tertanam</h3><p>Komputer kecil dengan fungsi khusus di dalam perangkat lain, mis. mesin cuci, AC, kunci pintu pintar.</p>`,
+q:["Register yang menyimpan alamat instruksi berikutnya adalah...",["MAR","MDR","PC","ACC"],2]},
+{id:"3-2",b:2,t:"3.2 Perangkat Masukan dan Keluaran",h:`
+<h3>Perangkat Masukan</h3>
+<div class="tbl"><table><tr><th>Perangkat</th><th>Fungsi / Cara Kerja</th></tr><tr><td>Papan ketik, mouse</td><td>Memasukkan teks dan mengendalikan penunjuk</td></tr><tr><td>Layar sentuh</td><td>Mendeteksi sentuhan (resistif, kapasitif, inframerah)</td></tr><tr><td>Pemindai 2D/3D</td><td>Membuat salinan digital objek</td></tr><tr><td>Pembaca barcode &amp; QR</td><td>Memindai pola dengan laser/kamera, mengirim kode ke komputer</td></tr><tr><td>Kamera digital</td><td>Menangkap cahaya dengan sensor, hasilnya piksel</td></tr><tr><td>Mikrofon</td><td>Mengubah gelombang suara menjadi sinyal listrik</td></tr><tr><td>Sensor</td><td>Mengukur suhu, tekanan, cahaya, gerak, kelembapan, pH, dll.</td></tr></table></div>
+<h3>Perangkat Keluaran</h3>
+<div class="tbl"><table><tr><th>Perangkat</th><th>Fungsi / Cara Kerja</th></tr><tr><td>Layar (LCD, LED)</td><td>Menampilkan piksel dari sinyal digital</td></tr><tr><td>Printer inkjet</td><td>Menyemprotkan tinta; cocok untuk foto, biaya per halaman relatif tinggi</td></tr><tr><td>Printer laser</td><td>Toner dan drum bermuatan; cepat untuk dokumen volume besar</td></tr><tr><td>Printer 3D</td><td>Membangun objek lapis demi lapis</td></tr><tr><td>Pengeras suara</td><td>Mengubah sinyal listrik menjadi getaran suara</td></tr><tr><td>Aktuator</td><td>Menggerakkan mekanisme (motor, katup, pemanas) berdasar sinyal</td></tr></table></div>
+<div class="box">Sensor + mikroprosesor + aktuator membentuk sistem kendali, misalnya lampu jalan otomatis.</div>`,
+q:["Perangkat yang mengubah suara menjadi sinyal listrik adalah...",["Speaker","Mikrofon","Aktuator","Printer"],1]},
+{id:"3-3",b:2,t:"3.3 Penyimpanan Data",h:`
+<h3>Penyimpanan Primer</h3><ul><li><b>RAM</b>: volatil (isi hilang saat mati), dapat dibaca dan ditulis, menyimpan data dan program yang sedang berjalan.</li><li><b>ROM</b>: nonvolatil, hanya baca, menyimpan <i>bootstrap/BIOS</i> untuk menyalakan komputer.</li></ul>
+<h3>Penyimpanan Sekunder</h3>
+<div class="tbl"><table><tr><th>Jenis</th><th>Cara Kerja</th><th>Ciri</th></tr><tr><td>Magnetik (HDD)</td><td>Piringan berputar, kepala baca-tulis memagnetisasi area</td><td>Murah per GB, ada komponen bergerak</td></tr><tr><td>Optik (CD/DVD/Blu-ray)</td><td>Laser membaca pit dan land</td><td>Murah, portabel, kapasitas kecil</td></tr><tr><td>Solid-state (SSD, flash)</td><td>Transistor (NAND) menjebak muatan listrik</td><td>Cepat, senyap, tahan guncangan, lebih mahal</td></tr></table></div>
+<h3>Memori Virtual</h3><p>Saat RAM penuh, sebagian ruang di penyimpanan sekunder dipakai sebagai perpanjangan RAM. Data dipindah per halaman; jika terlalu sering, komputer melambat.</p>
+<h3>Penyimpanan Cloud</h3><p>Data disimpan di server jarak jauh lewat internet. Keuntungan: akses dari mana saja, otomatis dicadangkan, mudah ditambah kapasitasnya. Kekurangan: butuh internet, biaya langganan, risiko keamanan dan privasi.</p>`,
+q:["Memori yang isinya hilang saat listrik padam adalah...",["ROM","SSD","RAM","DVD"],2]},
+{id:"3-4",b:2,t:"3.4 Perangkat Jaringan",h:`
+<h3>NIC (Network Interface Card)</h3><p>Perangkat yang menghubungkan komputer ke jaringan, kabel maupun nirkabel. Saat dibuat, NIC diberi alamat MAC.</p>
+<h3>Alamat MAC</h3><p><b>Media Access Control</b>: 48 bit, ditulis 6 pasang heksadesimal, mis. <code>00:1A:2B:3C:4D:5E</code>. Dipasang pabrik, pengenal unik perangkat keras, umumnya tetap.</p>
+<h3>Alamat IP</h3><p>Pengenal perangkat di jaringan, bisa berubah tergantung jaringan yang dipakai.</p><ul><li><b>IPv4</b>: 32 bit, empat angka 0–255, mis. <code>192.168.1.10</code>.</li><li><b>IPv6</b>: 128 bit, delapan kelompok heksa, mis. <code>2001:0db8:85a3::8a2e:0370:7334</code>; dibuat karena alamat IPv4 hampir habis.</li></ul>
+<div class="tbl"><table><tr><th>Alamat MAC</th><th>Alamat IP</th></tr><tr><td>Dari pabrik, melekat pada NIC</td><td>Diberikan jaringan (DHCP/manual)</td></tr><tr><td>Tidak berubah</td><td>Dapat berubah</td></tr><tr><td>Mengenali perangkat</td><td>Mengenali lokasi dalam jaringan</td></tr></table></div>
+<h3>Router</h3><p>Menghubungkan jaringan berbeda (mis. LAN rumah ke internet), meneruskan paket ke tujuan berdasarkan alamat IP, memakai tabel routing, dan di rumah biasanya sekaligus menjadi titik akses Wi-Fi serta memberi alamat IP lokal.</p>`,
+q:["Alamat yang ditetapkan pabrik pada NIC adalah...",["Alamat IP","Alamat MAC","Alamat URL","Alamat DNS"],1]}
+];
+const B=["Bab 1 · Representasi Data","Bab 2 · Transmisi Data","Bab 3 · Perangkat Keras"];
+const $=i=>document.getElementById(i);
+let cur=0;
+function nav(){let h="";B.forEach((n,bi)=>{h+=`<div class="bab">${n}</div><div class="chips">`;T.forEach((t,i)=>{if(t.b===bi)h+=`<button class="chip${i===cur?" on":""}" data-i="${i}">${t.t.split(" ")[0]}</button>`});h+="</div>"});$("nav").innerHTML=h;
+$("nav").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;try{location.hash="t"+T[i].id}catch(e){}render();window.scrollTo(0,0)}
+function render(){const t=T[cur];nav();
+$("c").innerHTML=`<div class="tag">${B[t.b]}</div><h2>${t.t}</h2>${t.h}
+<h3>Kuis Cepat</h3><div class="q"><b>${t.q[0]}</b>${t.q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}<div class="out" id="qr"></div></div>
+<div class="pn"><button id="pv" ${cur===0?"disabled":""}>← Sebelumnya</button><button id="nx" ${cur===T.length-1?"disabled":""}>Berikutnya →</button></div>`;
+$("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);
+const qs=$("c").querySelectorAll(".q button");qs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===t.q[2];qs.forEach(x=>x.disabled=true);qs[t.q[2]].classList.add("ok");if(!ok)b.classList.add("no");$("qr").textContent=ok?"Benar!":"Belum tepat. Jawaban yang benar ditandai hijau."});
+if(W[t.w])W[t.w]()}
+const W={
+bin(){$("bg").onclick=()=>{const n=parseInt($("bn").value);$("bo").textContent=isNaN(n)||n<0?"Masukkan bilangan bulat ≥ 0":`Biner: ${n.toString(2)}  |  Heksa: ${n.toString(16).toUpperCase()}`};$("bg").click()},
+img(){$("ig").onclick=()=>{const b=$("iw").value*$("ih").value*$("id").value;$("io").textContent=`${b.toLocaleString("id-ID")} bit = ${(b/8/1024/1024).toFixed(2)} MiB`};$("ig").click()},
+rle(){$("rg").onclick=()=>{const s=$("rt").value;let r="";for(let i=0;i<s.length;){let j=i;while(s[j]===s[i])j++;r+=(j-i)+s[i];i=j}$("ro").textContent=`${r} (${s.length} → ${r.length} karakter)`};$("rg").click()},
+par(){$("pg").onclick=()=>{const v=$("pi").value;if(!/^[01]{7}$/.test(v)){$("po").textContent="Masukkan tepat 7 bit (0/1)";return}const n=[...v].filter(c=>c==="1").length;$("po").textContent=`Jumlah bit 1 = ${n}. Bit paritas = ${n%2}. Data terkirim: ${v}${n%2}`};$("pg").click()},
+cae(){const f=d=>{const k=((+$("ck").value*d)%26+26)%26;$("co").textContent=[...$("ct").value.toUpperCase()].map(c=>/[A-Z]/.test(c)?String.fromCharCode((c.charCodeAt(0)-65+k)%26+65):c).join("")};$("ce").onclick=()=>f(1);$("cd").onclick=()=>f(-1);f(1)}};
+const h=(location.hash||"").replace("#t","");const ix=T.findIndex(t=>t.id===h);if(ix>=0)cur=ix;
+window.addEventListener("hashchange",()=>{const i=T.findIndex(t=>"t"+t.id===location.hash.slice(1));if(i>=0&&i!==cur){cur=i;render()}});
+render();
+</script></body></html>

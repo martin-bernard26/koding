@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul Lanjutan Ilmu Komputer: Perangkat Lunak, Internet, Teknologi Otomatis</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--fg:#1d2433;--mut:#5b6578;--ac:#2f5fd0;--ac2:#e8eefc;--bd:#dde2ee;--ok:#1b8a4b;--no:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--card:#1b2130;--fg:#e8ecf5;--mut:#9aa6bd;--ac:#7ea3ff;--ac2:#25304a;--bd:#2c3550;--ok:#4cd08a;--no:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#12161f;--card:#1b2130;--fg:#e8ecf5;--mut:#9aa6bd;--ac:#7ea3ff;--ac2:#25304a;--bd:#2c3550;--ok:#4cd08a;--no:#ff7b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:900px;margin:auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+header p{margin:0;color:var(--mut)}
+nav{max-width:900px;margin:auto;padding:8px 16px}
+.bab{font-weight:700;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:8px auto 40px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
+h2{margin:0 0 4px;font-size:1.3rem}
+h3{margin:18px 0 6px;font-size:1.05rem;color:var(--ac)}
+.tag{color:var(--mut);font-size:.85rem;margin-bottom:10px}
+ul,ol{padding-left:20px;margin:6px 0}
+.box{background:var(--ac2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--bd);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--ac2)}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);max-width:100%}
+button.b{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+code,.out{font-family:ui-monospace,Menlo,Consolas,monospace}
+.out{margin-top:8px;word-break:break-all}
+.q{margin-top:10px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.q button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.q button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+.pn{display:flex;justify-content:space-between;margin-top:18px;gap:8px}
+.pn button{background:var(--ac2);color:var(--fg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+.pn button:disabled{opacity:.4;cursor:default}
+.bar{height:10px;border-radius:5px;background:var(--bd);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+</style></head><body>
+<header><h1>Modul Lanjutan Ilmu Komputer</h1><p>Perangkat Lunak · Internet · Teknologi Otomatis dan Baru</p></header>
+<nav id="nav"></nav>
+<main><div class="card" id="c"></div></main>
+<script>
+const T=[
+{id:"4-1",b:0,t:"4.1 Jenis Perangkat Lunak dan Interupsi",w:"int",h:`
+<h3>Tujuan Belajar</h3><ul><li>Membedakan perangkat lunak sistem dan aplikasi.</li><li>Menjelaskan fungsi sistem operasi dan perangkat lunak utilitas.</li><li>Menjelaskan cara kerja interupsi.</li></ul>
+<h3>Perangkat Lunak Sistem vs Aplikasi</h3>
+<div class="tbl"><table><tr><th>Perangkat lunak sistem</th><th>Perangkat lunak aplikasi</th></tr><tr><td>Mengelola dan menjalankan perangkat keras</td><td>Dipakai pengguna untuk tugas tertentu</td></tr><tr><td>Sistem operasi, utilitas, driver, firmware</td><td>Pengolah kata, peramban, game, spreadsheet</td></tr></table></div>
+<h3>Sistem Operasi (OS)</h3><p>Fungsi utama: antarmuka pengguna (GUI/CLI), manajemen memori, manajemen file, manajemen proses dan multitasking, manajemen perangkat (lewat <i>driver</i>), manajemen keamanan (akun dan hak akses), serta manajemen aplikasi.</p>
+<h3>Utilitas</h3><ul><li><b>Antivirus</b> dan <b>firewall</b>: perlindungan.</li><li><b>Defragmentasi</b>: merapikan file di HDD.</li><li><b>Cadangan (backup)</b>, <b>kompresi</b>, <b>pembersih disk</b>.</li></ul>
+<p><b>Firmware</b> adalah program permanen pada perangkat keras (mis. di ROM). <b>Bootloader</b> memuat OS ke RAM saat komputer dinyalakan.</p>
+<h3>Interupsi</h3><p><b>Interupsi</b> adalah sinyal ke prosesor yang meminta perhatian segera. Sumbernya: perangkat keras (menekan tombol, printer kehabisan kertas, timer) atau perangkat lunak (pembagian dengan nol, overflow).</p>
+<ol><li>CPU memeriksa register interupsi di akhir tiap siklus fetch–decode–execute.</li><li>Jika ada interupsi berprioritas lebih tinggi daripada tugas yang berjalan, CPU menyimpan status (isi register) tugas ke <i>stack</i>.</li><li>CPU menjalankan <b>ISR</b> (Interrupt Service Routine).</li><li>Setelah selesai, status dipulihkan dan tugas semula dilanjutkan.</li></ol>
+<h3>Coba Sendiri: Simulasi Interupsi</h3>
+<select id="is"><option value="Tombol keyboard ditekan|2">Tombol keyboard ditekan</option><option value="Printer kehabisan kertas|3">Printer kehabisan kertas</option><option value="Pembagian dengan nol pada program|5">Pembagian dengan nol pada program</option><option value="Timer 1 detik|1">Timer 1 detik</option></select> <button class="b" id="ib">Picu interupsi</button><div class="out" id="io"></div>`,
+q:["Bagian program yang dijalankan CPU untuk menangani interupsi disebut...",["Bootloader","ISR","Firmware","Driver"],1]},
+{id:"4-2",b:0,t:"4.2 Bahasa Pemrograman, Penerjemah, dan IDE",h:`
+<h3>Bahasa Tingkat Tinggi vs Tingkat Rendah</h3>
+<div class="tbl"><table><tr><th></th><th>Tingkat tinggi (Python, Java, C#)</th><th>Tingkat rendah (assembly, bahasa mesin)</th></tr><tr><td>Mudah dibaca</td><td>Mirip bahasa manusia</td><td>Sulit dibaca</td></tr><tr><td>Portabilitas</td><td>Tidak bergantung CPU tertentu</td><td>Bergantung arsitektur CPU</td></tr><tr><td>Kendali perangkat keras</td><td>Terbatas</td><td>Langsung, ke register dan memori</td></tr><tr><td>Penggunaan</td><td>Aplikasi umum</td><td>Driver, sistem tertanam, kinerja kritis</td></tr></table></div>
+<p><b>Bahasa mesin</b> adalah biner yang langsung dimengerti CPU. <b>Assembly</b> memakai mnemonik (mis. <code>ADD</code>, <code>LDA</code>), satu instruksi umumnya sesuai satu instruksi mesin.</p>
+<h3>Penerjemah</h3>
+<div class="tbl"><table><tr><th>Penerjemah</th><th>Cara Kerja</th></tr><tr><td><b>Assembler</b></td><td>Assembly → bahasa mesin</td></tr><tr><td><b>Compiler</b></td><td>Menerjemahkan seluruh kode sumber sekaligus menjadi file eksekusi. Program berjalan cepat dan kode sumber tersembunyi. Galat dilaporkan setelah selesai kompilasi.</td></tr><tr><td><b>Interpreter</b></td><td>Menerjemahkan dan menjalankan baris demi baris. Mudah menguji dan menemukan galat, tetapi lebih lambat dan butuh kode sumber saat dijalankan.</td></tr></table></div>
+<h3>IDE (Integrated Development Environment)</h3><ul><li><b>Editor kode</b> dengan penyorotan sintaks, pelengkapan otomatis, penomoran baris.</li><li><b>Diagnostik galat</b> dan <b>debugger</b>: titik henti (breakpoint), eksekusi selangkah demi selangkah, pemantauan variabel.</li><li><b>Penerjemah</b> bawaan dan <b>lingkungan run-time</b> untuk menjalankan program.</li><li>Pengelolaan proyek, pencarian, dan perapian kode (<i>pretty print</i>).</li></ul>`,
+q:["Penerjemah yang menerjemahkan dan menjalankan program baris demi baris adalah...",["Compiler","Assembler","Interpreter","Linker"],2]},
+{id:"5-1",b:1,t:"5.1 Internet dan World Wide Web",w:"url",h:`
+<h3>Internet vs WWW</h3><p><b>Internet</b> adalah infrastruktur jaringan global yang menghubungkan jutaan jaringan. <b>WWW</b> adalah kumpulan halaman web dan sumber daya yang diakses lewat internet memakai HTTP/HTTPS. WWW hanyalah salah satu layanan di internet (selain email, FTP, dan lain-lain).</p>
+<h3>Istilah Penting</h3><ul>
+<li><b>URL</b>: alamat sumber daya, terdiri dari protokol, nama domain, dan jalur/nama file.</li>
+<li><b>HTTP/HTTPS</b>: protokol pengiriman halaman web; HTTPS terenkripsi.</li>
+<li><b>HTML</b>: bahasa penyusun struktur halaman; <b>peramban</b> (browser) menerjemahkannya menjadi tampilan.</li>
+<li><b>DNS</b>: mengubah nama domain menjadi alamat IP.</li>
+<li><b>ISP</b>: penyedia akses internet.</li></ul>
+<h3>Cara Halaman Web Dimuat</h3><ol><li>Peramban mengirim URL ke server DNS.</li><li>DNS membalas dengan alamat IP server web.</li><li>Peramban meminta halaman ke server web tersebut.</li><li>Server mengirim berkas HTML, lalu peramban menampilkannya.</li></ol>
+<h3>Cookie</h3><p>Berkas teks kecil yang disimpan peramban dari situs web. <b>Cookie sesi</b> hilang saat peramban ditutup (mis. isi keranjang), <b>cookie persisten</b> bertahan (mis. login diingat, preferensi). Dipakai untuk menyimpan data login, preferensi, dan iklan terarah.</p>
+<h3>Coba Sendiri: Bedah URL</h3><input id="ui" value="https://www.contoh.co.id/modul/bab5.html" style="width:100%"><button class="b" id="ub" style="margin-top:8px">Uraikan</button><div class="out" id="uo"></div>`,
+q:["Tugas server DNS adalah...",["Mengenkripsi data","Mengubah nama domain menjadi alamat IP","Menampilkan halaman web","Mencegah virus"],1]},
+{id:"5-2",b:1,t:"5.2 Mata Uang Digital",h:`
+<h3>Pengertian</h3><p><b>Mata uang digital</b> adalah uang yang hanya ada dalam bentuk elektronik, tanpa uang fisik. <b>Kriptokurensi</b> (mis. Bitcoin, Ethereum) adalah mata uang digital yang diamankan kriptografi dan umumnya tidak dikendalikan bank sentral.</p>
+<h3>Blockchain</h3><p>Buku besar (<i>ledger</i>) transaksi berupa rantai <b>blok</b>. Tiap blok berisi:</p><ul><li>Data transaksi,</li><li><b>Hash</b> blok itu (sidik jari unik dari isinya),</li><li>Hash blok sebelumnya.</li></ul>
+<p>Jika isi satu blok diubah, hash-nya berubah dan rantai setelahnya tidak cocok, sehingga manipulasi mudah ketahuan. Salinan buku besar disimpan banyak komputer (<b>terdesentralisasi</b>), dan transaksi divalidasi bersama, mis. lewat proses <i>mining</i>.</p>
+<h3>Kelebihan dan Kekurangan</h3>
+<div class="tbl"><table><tr><th>Kelebihan</th><th>Kekurangan</th></tr><tr><td>Transaksi lintas negara cepat dan biaya rendah</td><td>Nilai sangat berfluktuasi</td></tr><tr><td>Transparan dan sulit dipalsukan</td><td>Kunci hilang berarti uang hilang</td></tr><tr><td>Tidak bergantung bank sentral</td><td>Dipakai untuk kejahatan karena sulit dilacak; regulasi belum seragam</td></tr><tr><td></td><td>Mining boros listrik</td></tr></table></div>`,
+q:["Setiap blok pada blockchain menyimpan hash dari...",["Blok sesudahnya","Blok sebelumnya","Pengguna","Server DNS"],1]},
+{id:"5-3",b:1,t:"5.3 Keamanan Siber",w:"pw",h:`
+<h3>Ancaman</h3>
+<div class="tbl"><table><tr><th>Ancaman</th><th>Penjelasan</th></tr><tr><td>Brute force</td><td>Mencoba semua kombinasi kata sandi</td></tr><tr><td>Penyadapan data</td><td>Menangkap data di jaringan (packet sniffer)</td></tr><tr><td>DDoS</td><td>Banjir permintaan dari banyak perangkat agar server lumpuh</td></tr><tr><td>Peretasan (hacking)</td><td>Akses tanpa izin ke sistem</td></tr><tr><td>Malware</td><td>Virus, worm, trojan, spyware, ransomware, adware</td></tr><tr><td>Phishing</td><td>Email/pesan palsu untuk memancing data pribadi</td></tr><tr><td>Pharming</td><td>Mengalihkan ke situs web palsu lewat kode berbahaya atau DNS</td></tr><tr><td>Rekayasa sosial</td><td>Memanipulasi orang agar membocorkan informasi</td></tr></table></div>
+<h3>Pencegahan</h3><ul><li><b>Kata sandi kuat</b> dan diganti berkala.</li><li><b>Autentikasi dua faktor (2FA)</b> dan <b>biometrik</b>.</li><li><b>Firewall</b> dan <b>antivirus/antimalware</b>.</li><li>Pembaruan perangkat lunak (<i>patch</i>).</li><li><b>Enkripsi</b> dan <b>SSL/TLS</b> (HTTPS).</li><li>Memeriksa tautan, pengirim, dan melatih kewaspadaan pengguna.</li></ul>
+<h3>Coba Sendiri: Uji Kekuatan Kata Sandi</h3><input id="pi" placeholder="Ketik kata sandi uji"><div class="bar"><i id="pb"></i></div><div class="out" id="po"></div><p style="color:var(--mut);font-size:.85rem">Pengecekan terjadi di peramban Anda dan tidak dikirim ke mana pun. Jangan memakai kata sandi asli Anda.</p>`,
+q:["Email palsu yang memancing korban memberikan data pribadi disebut...",["Pharming","DDoS","Phishing","Brute force"],2]},
+{id:"6-1",b:2,t:"6.1 Sistem Otomatis",w:"th",h:`
+<h3>Konsep</h3><p><b>Sistem otomatis</b> bekerja tanpa campur tangan manusia secara terus-menerus. Komponen utamanya:</p><ol><li><b>Sensor</b> mengukur besaran (suhu, cahaya, tekanan, gerak) dan mengirim data.</li><li><b>Mikroprosesor/pengendali</b> membandingkan data dengan nilai acuan (<i>setpoint</i>) dan memutuskan tindakan.</li><li><b>Aktuator</b> melakukan tindakan (motor, pemanas, katup, alarm).</li></ol>
+<div class="box"><b>Umpan balik (feedback):</b> keluaran sistem diukur lagi oleh sensor sehingga pengendali terus menyesuaikan.</div>
+<h3>Contoh</h3><ul><li><b>Pertanian</b>: irigasi otomatis memakai sensor kelembapan tanah.</li><li><b>Industri</b>: jalur perakitan dan pengendalian proses.</li><li><b>Transportasi</b>: lampu lalu lintas adaptif, rem ABS, pilot otomatis.</li><li><b>Rumah</b>: termostat, lampu sensor gerak.</li></ul>
+<h3>Kelebihan dan Kekurangan</h3>
+<div class="tbl"><table><tr><th>Kelebihan</th><th>Kekurangan</th></tr><tr><td>Bekerja terus tanpa lelah, konsisten, mengurangi galat manusia</td><td>Biaya awal dan perawatan tinggi</td></tr><tr><td>Mengurangi tugas berbahaya bagi manusia</td><td>Pekerjaan tertentu hilang; bergantung pada listrik dan perangkat lunak yang benar</td></tr></table></div>
+<h3>Coba Sendiri: Termostat</h3>
+Suhu ruang: <input id="ts" type="range" min="10" max="40" value="22"> <b id="tv">22</b>°C &nbsp; Setpoint: <input id="tp" type="number" value="25" style="width:70px">°C<div class="out" id="to"></div>`,
+q:["Komponen sistem otomatis yang melakukan tindakan fisik adalah...",["Sensor","Aktuator","Basis data","Router"],1]},
+{id:"6-2",b:2,t:"6.2 Robotika",h:`
+<h3>Pengertian</h3><p><b>Robot</b> adalah mesin yang diprogram untuk melakukan tugas secara otomatis, sering kali dengan bentuk fisik dan gerak. Robot memiliki:</p><ul><li><b>Rangka mekanis</b> dan <b>aktuator</b> (motor, lengan, roda),</li><li><b>Sensor</b> (kamera, jarak, sentuh) untuk mengenali lingkungan,</li><li><b>Mikroprosesor</b> dan program sebagai pengendali.</li></ul>
+<h3>Bidang Penggunaan</h3>
+<div class="tbl"><table><tr><th>Bidang</th><th>Contoh</th></tr><tr><td>Industri</td><td>Lengan robot untuk las, pengecatan, perakitan</td></tr><tr><td>Rumah tangga</td><td>Penyedot debu robot, pemotong rumput</td></tr><tr><td>Medis</td><td>Robot bedah</td></tr><tr><td>Eksplorasi dan bahaya</td><td>Penjelajah Mars, penjinak bom, penyelam dasar laut</td></tr><tr><td>Pertanian</td><td>Panen dan penyemprot otomatis, drone</td></tr></table></div>
+<h3>Kelebihan dan Kekurangan</h3>
+<div class="tbl"><table><tr><th>Kelebihan</th><th>Kekurangan</th></tr><tr><td>Presisi dan konsisten, bekerja 24 jam, melakukan tugas berbahaya</td><td>Mahal dan butuh perawatan</td></tr><tr><td>Produktivitas tinggi</td><td>Dapat menggantikan pekerja; sulit menangani situasi tak terduga</td></tr></table></div>`,
+q:["Bagian robot yang mengenali lingkungan, mis. kamera dan sensor jarak, adalah...",["Aktuator","Sensor","Rangka","Baterai"],1]},
+{id:"6-3",b:2,t:"6.3 Kecerdasan Buatan (AI)",h:`
+<h3>Pengertian</h3><p><b>Kecerdasan buatan (AI)</b> adalah ilmu dan teknologi untuk membuat komputer melakukan tugas yang biasanya membutuhkan kecerdasan manusia: belajar, bernalar, mengenali pola, dan mengambil keputusan.</p>
+<h3>Komponen Sistem AI Klasik</h3><ul><li><b>Basis pengetahuan/data</b>: fakta tentang bidang tertentu.</li><li><b>Basis aturan</b>: aturan JIKA–MAKA.</li><li><b>Mesin inferensi</b>: menalar dengan aturan dan fakta untuk menyimpulkan.</li><li><b>Antarmuka</b>: tempat pengguna bertanya dan menerima jawaban.</li></ul>
+<h3>Pembelajaran Mesin (Machine Learning)</h3><p>Program belajar dari banyak data contoh untuk memperbaiki kinerjanya tanpa diprogram aturan satu per satu. Kualitas hasil sangat bergantung pada kualitas dan keragaman data.</p>
+<h3>Contoh</h3><ul><li>Sistem pakar (diagnosis, eksplorasi mineral)</li><li>Pengenalan wajah dan suara</li><li>Asisten virtual dan penerjemah otomatis</li><li>Kendaraan otonom</li><li>Rekomendasi film dan produk</li></ul>
+<h3>Kelebihan dan Kekurangan</h3>
+<div class="tbl"><table><tr><th>Kelebihan</th><th>Kekurangan</th></tr><tr><td>Memproses data besar dengan cepat, tidak lelah, mendukung keputusan</td><td>Biaya tinggi, butuh data besar</td></tr><tr><td>Dapat bekerja di lingkungan berbahaya</td><td>Dapat bias, sulit dijelaskan, risiko privasi dan hilangnya pekerjaan</td></tr></table></div>`,
+q:["Pada sistem AI klasik, bagian yang menalar dengan aturan dan fakta disebut...",["Basis data","Mesin inferensi","Antarmuka","Sensor"],1]}
+];
+const B=["Bab 4 · Perangkat Lunak","Bab 5 · Internet dan Kegunaannya","Bab 6 · Teknologi Otomatis dan Baru"];
+const $=i=>document.getElementById(i);
+let cur=0;
+function nav(){let h="";B.forEach((n,bi)=>{h+=`<div class="bab">${n}</div><div class="chips">`;T.forEach((t,i)=>{if(t.b===bi)h+=`<button class="chip${i===cur?" on":""}" data-i="${i}">${t.t.split(" ")[0]}</button>`});h+="</div>"});$("nav").innerHTML=h;
+$("nav").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;try{location.hash="t"+T[i].id}catch(e){}render();window.scrollTo(0,0)}
+function render(){const t=T[cur];nav();
+$("c").innerHTML=`<div class="tag">${B[t.b]}</div><h2>${t.t}</h2>${t.h}
+<h3>Kuis Cepat</h3><div class="q"><b>${t.q[0]}</b>${t.q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}<div class="out" id="qr"></div></div>
+<div class="pn"><button id="pv" ${cur===0?"disabled":""}>← Sebelumnya</button><button id="nx" ${cur===T.length-1?"disabled":""}>Berikutnya →</button></div>`;
+$("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);
+const qs=$("c").querySelectorAll(".q button");qs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===t.q[2];qs.forEach(x=>x.disabled=true);qs[t.q[2]].classList.add("ok");if(!ok)b.classList.add("no");$("qr").textContent=ok?"Benar!":"Belum tepat. Jawaban yang benar ditandai hijau."});
+if(W[t.w])W[t.w]()}
+const W={
+int(){$("ib").onclick=()=>{const[n,p]=$("is").value.split("|");$("io").innerHTML=`Sumber: ${n} (prioritas ${p})<br>1. CPU mendeteksi sinyal interupsi di akhir siklus.<br>2. ${p>=3?"Prioritas tinggi: tugas yang berjalan dihentikan, status disimpan ke stack.":"Prioritas rendah: tugas berjalan boleh selesai, interupsi menunggu antrean."}<br>3. ISR dijalankan.<br>4. Status dipulihkan, tugas semula dilanjutkan.`}},
+url(){$("ub").onclick=()=>{try{const u=new URL($("ui").value);$("uo").innerHTML=`Protokol: ${u.protocol.replace(":","")}${u.protocol==="https:"?" (terenkripsi)":" (tidak terenkripsi)"}<br>Domain: ${u.hostname}<br>Jalur/berkas: ${u.pathname}`}catch(e){$("uo").textContent="URL tidak valid. Awali dengan https://"}};$("ub").click()},
+pw(){const f=()=>{const v=$("pi").value;let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/[a-z]/.test(v))s++;if(/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;const L=["Sangat lemah","Sangat lemah","Lemah","Sedang","Cukup kuat","Kuat","Sangat kuat"];$("pb").style.width=(s/6*100)+"%";$("po").textContent=v?`Kekuatan: ${L[s]} (${s}/6)`:""};$("pi").oninput=f},
+th(){const f=()=>{const s=+$("ts").value,p=+$("tp").value;$("tv").textContent=s;$("to").textContent=`Sensor membaca ${s}°C → pengendali membandingkan dengan ${p}°C → aktuator: pemanas ${s<p?"MENYALA":"MATI"}`};$("ts").oninput=f;$("tp").oninput=f;f()}};
+const h=(location.hash||"").replace("#t","");const ix=T.findIndex(t=>t.id===h);if(ix>=0)cur=ix;
+window.addEventListener("hashchange",()=>{const i=T.findIndex(t=>"t"+t.id===location.hash.slice(1));if(i>=0&&i!==cur){cur=i;render()}});
+render();
+</script></body></html>

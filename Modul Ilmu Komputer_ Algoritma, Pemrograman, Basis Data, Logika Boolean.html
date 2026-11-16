@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul Ilmu Komputer: Algoritma, Pemrograman, Basis Data, Logika Boolean</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--fg:#1d2433;--mut:#5b6578;--ac:#2f5fd0;--ac2:#e8eefc;--bd:#dde2ee;--ok:#1b8a4b;--no:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--card:#1b2130;--fg:#e8ecf5;--mut:#9aa6bd;--ac:#7ea3ff;--ac2:#25304a;--bd:#2c3550;--ok:#4cd08a;--no:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#12161f;--card:#1b2130;--fg:#e8ecf5;--mut:#9aa6bd;--ac:#7ea3ff;--ac2:#25304a;--bd:#2c3550;--ok:#4cd08a;--no:#ff7b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:900px;margin:auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+header p{margin:0;color:var(--mut)}
+nav{max-width:900px;margin:auto;padding:8px 16px}
+.bab{font-weight:700;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:8px auto 40px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
+h2{margin:0 0 4px;font-size:1.3rem}
+h3{margin:18px 0 6px;font-size:1.05rem;color:var(--ac)}
+.tag{color:var(--mut);font-size:.85rem;margin-bottom:10px}
+ul,ol{padding-left:20px;margin:6px 0}
+.box{background:var(--ac2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--bd);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--ac2)}
+pre{background:var(--ac2);border-radius:10px;padding:10px 14px;overflow-x:auto;margin:8px 0}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);max-width:100%}
+button.b{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+code,pre,.out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.out{margin-top:8px;word-break:break-all}
+.q{margin-top:10px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.q button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.q button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+.pn{display:flex;justify-content:space-between;margin-top:18px;gap:8px}
+.pn button{background:var(--ac2);color:var(--fg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+.pn button:disabled{opacity:.4;cursor:default}
+</style></head><body>
+<header><h1>Modul Ilmu Komputer: Seri Ketiga</h1><p>Algoritma · Pemrograman · Basis Data · Logika Boolean</p></header>
+<nav id="nav"></nav>
+<main><div class="card" id="c"></div></main>
+<script>
+const T=[
+{id:"7-1",b:0,t:"7.1 Siklus Pengembangan Program",h:`
+<p>Program dikembangkan lewat empat tahap berurutan:</p>
+<div class="tbl"><table><tr><th>Tahap</th><th>Isi</th></tr><tr><td><b>1. Analisis</b></td><td>Abstraksi (menyaring detail penting), dekomposisi (memecah masalah), dan spesifikasi kebutuhan: masukan, proses, keluaran, penyimpanan.</td></tr><tr><td><b>2. Desain</b></td><td>Menyusun solusi: diagram struktur, diagram alir (flowchart), dan pseudocode.</td></tr><tr><td><b>3. Pengkodean</b></td><td>Menulis program dalam bahasa pemrograman, lalu mengujinya per bagian (iteratif).</td></tr><tr><td><b>4. Pengujian</b></td><td>Menjalankan program dengan data uji, mencatat hasil, dan memperbaiki galat.</td></tr></table></div>
+<div class="box"><b>Abstraksi</b> = buang detail yang tidak perlu. <b>Dekomposisi</b> = pecah masalah besar menjadi submasalah kecil.</div>`,
+q:["Memecah masalah besar menjadi bagian-bagian kecil disebut...",["Abstraksi","Dekomposisi","Verifikasi","Iterasi"],1]},
+{id:"7-2",b:0,t:"7.2 Sistem Komputer, Subsistem, dan Dekomposisi",h:`
+<p>Sistem komputer terdiri dari <b>masukan → pemrosesan → keluaran</b>, dengan <b>penyimpanan</b> sebagai pendukung. Sistem besar dipecah menjadi <b>subsistem</b>, dan tiap subsistem dipecah lagi hingga cukup kecil untuk diprogram.</p>
+<pre>Sistem Perpustakaan
+├─ Peminjaman  ├─ Cari buku
+│              └─ Catat pinjaman
+├─ Pengembalian └─ Hitung denda
+└─ Keanggotaan</pre>
+<p>Hasilnya digambar sebagai <b>diagram struktur</b> (top-down). Keuntungan dekomposisi: tiap bagian mudah dipahami, diuji, dan dikerjakan oleh orang berbeda.</p>`,
+q:["Diagram yang menunjukkan pemecahan sistem menjadi subsistem disebut...",["Diagram struktur","Tabel kebenaran","Tabel jejak","Basis data"],0]},
+{id:"7-3",b:0,t:"7.3 Tujuan Sebuah Algoritma",h:`
+<p><b>Algoritma</b> adalah urutan langkah terbatas yang jelas untuk menyelesaikan masalah. Menjelaskan tujuannya berarti menjawab: <i>masukannya apa, prosesnya apa, keluarannya apa</i>.</p>
+<pre>total ← 0
+FOR i ← 1 TO 10
+   INPUT nilai
+   total ← total + nilai
+NEXT i
+OUTPUT total / 10</pre>
+<p><b>Tujuan:</b> membaca 10 nilai dan menampilkan rata-ratanya. Nama variabel yang bermakna, komentar, dan indentasi membuat tujuan algoritma mudah dijelaskan.</p>`,
+q:["Pseudocode di atas bertujuan menghitung...",["Nilai terbesar","Rata-rata 10 nilai","Jumlah 10 saja","Nilai terkecil"],1]},
+{id:"7-4",b:0,t:"7.4 Metode Penyelesaian Standar",h:`
+<div class="tbl"><table><tr><th>Metode</th><th>Gagasan</th></tr><tr><td>Totalling</td><td><code>total ← total + x</code></td></tr><tr><td>Counting</td><td><code>hitung ← hitung + 1</code></td></tr><tr><td>Maksimum</td><td>Simpan nilai terbesar sejauh ini, perbarui jika ada yang lebih besar</td></tr><tr><td>Minimum, rata-rata</td><td>Analog; rata-rata = total ÷ banyak data</td></tr></table></div>
+<h3>Pencarian Linear</h3><pre>i ← 0; ketemu ← FALSE
+WHILE i < n AND ketemu = FALSE
+   IF data[i] = cari THEN ketemu ← TRUE
+   ELSE i ← i + 1
+ENDWHILE</pre>
+<p>Memeriksa satu per satu dari awal. Data tidak perlu terurut.</p>
+<h3>Bubble Sort</h3><p>Bandingkan pasangan bersebelahan dan tukar jika urutannya salah; ulangi hingga satu putaran penuh tanpa pertukaran. Contoh: 5 3 8 1 → 3 5 8 1 → 3 5 1 8 → 3 1 5 8 → 1 3 5 8.</p>`,
+q:["Pencarian linear memeriksa data...",["Dimulai dari tengah","Satu per satu dari awal","Hanya data terurut","Dari belakang saja"],1]},
+{id:"7-5",b:0,t:"7.5 Validasi dan Verifikasi",h:`
+<h3>Validasi</h3><p>Memeriksa apakah data <b>masuk akal dan sesuai aturan</b>. Tidak menjamin data benar, hanya wajar.</p>
+<div class="tbl"><table><tr><th>Cek</th><th>Contoh</th></tr><tr><td>Rentang</td><td>Nilai 0–100</td></tr><tr><td>Panjang</td><td>Kata sandi minimal 8 karakter</td></tr><tr><td>Tipe</td><td>Umur harus bilangan bulat</td></tr><tr><td>Keberadaan</td><td>Kolom nama tidak boleh kosong</td></tr><tr><td>Format</td><td>Tanggal dd/mm/yyyy</td></tr><tr><td>Check digit</td><td>Digit terakhir ISBN</td></tr></table></div>
+<h3>Verifikasi</h3><p>Memastikan data yang dimasukkan <b>sama dengan sumbernya</b>: <b>pemeriksaan visual</b> atau <b>entri ganda</b> (diketik dua kali dan dibandingkan).</p>
+<div class="box">Umur "250" gagal validasi rentang. Umur "25" yang seharusnya "26" lolos validasi tetapi hanya verifikasi yang menangkapnya.</div>`,
+q:["Mengetik kata sandi dua kali lalu dibandingkan merupakan...",["Validasi rentang","Verifikasi entri ganda","Check digit","Uji ekstrem"],1]},
+{id:"7-6",b:0,t:"7.6 Data Uji",h:`
+<p>Contoh: program menerima nilai bulat <b>1–100</b>.</p>
+<div class="tbl"><table><tr><th>Jenis</th><th>Arti</th><th>Contoh</th></tr><tr><td>Normal</td><td>Valid, diterima</td><td>50</td></tr><tr><td>Batas (ekstrem)</td><td>Nilai valid paling pinggir</td><td>1 dan 100</td></tr><tr><td>Abnormal</td><td>Tidak valid, harus ditolak</td><td>0, 101, −5, "abc"</td></tr></table></div>
+<p>Data uji yang baik mencakup ketiganya, lengkap dengan <b>hasil yang diharapkan</b> agar dapat dibandingkan dengan hasil sebenarnya.</p>`,
+q:["Nilai 100 pada rentang valid 1–100 termasuk data uji...",["Abnormal","Batas (ekstrem)","Tidak valid","Salah ketik"],1]},
+{id:"7-7",b:0,t:"7.7 Tabel Jejak (Trace Table)",w:"tr",h:`
+<p><b>Dry run</b> adalah menelusuri algoritma di atas kertas. <b>Tabel jejak</b> mencatat nilai variabel di setiap langkah, sehingga membantu menemukan galat logika dan memahami tujuan algoritma.</p>
+<pre>total ← 0
+FOR i ← 1 TO n
+   total ← total + i
+NEXT i
+OUTPUT total</pre>
+<h3>Coba Sendiri</h3>n = <input id="tn" type="number" min="1" max="10" value="4" style="width:70px"> <button class="b" id="tb">Telusuri</button><div class="tbl"><div id="to"></div></div>`,
+q:["Tabel jejak dipakai untuk...",["Mengenkripsi data","Mencatat nilai variabel tiap langkah","Mengubah biner","Menyimpan data"],1]},
+{id:"7-8",b:0,t:"7.8 Mengidentifikasi Galat pada Algoritma",h:`
+<div class="tbl"><table><tr><th>Jenis galat</th><th>Penjelasan</th><th>Contoh</th></tr><tr><td>Sintaks</td><td>Melanggar aturan bahasa; program tidak bisa jalan</td><td><code>PRNT x</code></td></tr><tr><td>Logika</td><td>Berjalan tetapi hasil salah</td><td>Rata-rata dibagi 9, bukan 10</td></tr><tr><td>Run-time</td><td>Terjadi saat berjalan</td><td>Bagi dengan nol, indeks array di luar batas</td></tr></table></div>
+<p>Cara menemukan: <b>dry run</b>, <b>tabel jejak</b>, <b>data uji</b>, <b>breakpoint</b> dan penelusuran langkah pada IDE. Periksa hal yang sering salah: kondisi loop (<code>&lt;</code> vs <code>&lt;=</code>), inisialisasi variabel, dan indeks awal array.</p>`,
+q:["Program berjalan tetapi menghasilkan keluaran salah. Galatnya adalah galat...",["Sintaks","Logika","Perangkat keras","Jaringan"],1]},
+{id:"7-9",b:0,t:"7.9 Menulis dan Merevisi Algoritma",h:`
+<h3>Pseudocode</h3><pre>INPUT umur
+IF umur >= 17 THEN
+   OUTPUT "Boleh membuat KTP"
+ELSE
+   OUTPUT "Belum boleh"
+ENDIF</pre>
+<h3>Simbol Diagram Alir</h3><div class="tbl"><table><tr><th>Bentuk</th><th>Fungsi</th></tr><tr><td>Oval</td><td>Mulai / Selesai</td></tr><tr><td>Jajar genjang</td><td>Masukan / Keluaran</td></tr><tr><td>Persegi panjang</td><td>Proses</td></tr><tr><td>Belah ketupat</td><td>Keputusan (Ya/Tidak)</td></tr><tr><td>Panah</td><td>Arah alur</td></tr></table></div>
+<h3>Merevisi</h3><p>Uji dengan data uji, temukan galat (dry run), perbaiki, lalu uji ulang. Ulangi hingga hasil sesuai kebutuhan.</p>`,
+q:["Bentuk belah ketupat pada diagram alir menandakan...",["Proses","Keputusan","Mulai","Keluaran"],1]},
+{id:"8-1",b:1,t:"8.1 Konsep Pemrograman",h:`
+<div class="tbl"><table><tr><th>Konsep</th><th>Penjelasan / Contoh</th></tr><tr><td>Variabel &amp; konstanta</td><td>Variabel nilainya dapat berubah; konstanta tetap: <code>CONSTANT pajak ← 0.11</code></td></tr><tr><td>Tipe data</td><td>INTEGER, REAL, CHAR, STRING, BOOLEAN</td></tr><tr><td>Masukan/Keluaran</td><td><code>INPUT x</code>, <code>OUTPUT x</code></td></tr><tr><td>Operator</td><td><code>+ − * /</code>, <code>DIV</code> (bagi bulat), <code>MOD</code> (sisa), <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code>, AND OR NOT</td></tr></table></div>
+<h3>Tiga Struktur Kendali</h3><pre>Seleksi:  IF ... THEN ... ELSE ... ENDIF
+          CASE OF x ... ENDCASE
+Iterasi:  FOR i ← 1 TO 10 ... NEXT i
+          WHILE kondisi DO ... ENDWHILE
+          REPEAT ... UNTIL kondisi</pre>
+<p><b>WHILE</b> menguji di awal (bisa 0 kali); <b>REPEAT</b> menguji di akhir (minimal 1 kali); <b>FOR</b> bila jumlah putaran diketahui.</p>
+<h3>Prosedur dan Fungsi</h3><pre>FUNCTION Luas(p, s : INTEGER) RETURNS INTEGER
+   RETURN p * s
+ENDFUNCTION</pre>
+<p><b>Fungsi</b> mengembalikan nilai; <b>prosedur</b> tidak. <b>Parameter</b> adalah data yang dikirim ke subprogram. Variabel <b>lokal</b> hanya dikenal di dalam subprogram, <b>global</b> di seluruh program. Rutin pustaka contoh: <code>ROUND</code>, <code>RANDOM</code>, <code>LENGTH</code>, <code>SUBSTRING</code>.</p>`,
+q:["17 MOD 5 menghasilkan...",["3","2","3,4","12"],1]},
+{id:"8-2",b:1,t:"8.2 Array",h:`
+<p><b>Array</b> menyimpan banyak data bertipe sama dengan satu nama, diakses lewat <b>indeks</b>.</p>
+<pre>DECLARE nilai : ARRAY[1:5] OF INTEGER
+FOR i ← 1 TO 5
+   INPUT nilai[i]
+NEXT i</pre>
+<h3>Array 2 Dimensi (baris, kolom)</h3><pre>DECLARE tabel : ARRAY[1:3, 1:4] OF INTEGER
+tabel[2, 3] ← 9</pre>
+<p>Pengolahan umum dengan loop: mengisi, mencetak, menjumlah, mencari maksimum, dan pencarian linear. Hati-hati: indeks di luar batas menyebabkan galat run-time. Keuntungan: kode ringkas dibanding banyak variabel terpisah.</p>`,
+q:["Pada ARRAY[1:5], mengakses nilai[6] menyebabkan...",["Nilai 0","Galat di luar batas","Nilai terbesar","Tidak ada masalah"],1]},
+{id:"8-3",b:1,t:"8.3 Penanganan Berkas (File Handling)",h:`
+<p>Berkas dipakai agar data <b>tetap tersimpan</b> setelah program berhenti. Langkah: <b>buka → baca/tulis → tutup</b>.</p>
+<pre>OPENFILE "nilai.txt" FOR WRITE
+WRITEFILE "nilai.txt", "Andi,85"
+CLOSEFILE "nilai.txt"
+
+OPENFILE "nilai.txt" FOR READ
+WHILE NOT EOF("nilai.txt")
+   READFILE "nilai.txt", baris
+   OUTPUT baris
+ENDWHILE
+CLOSEFILE "nilai.txt"</pre>
+<p><b>EOF</b> menandai akhir berkas. Mode WRITE menimpa isi lama, sedangkan APPEND menambah di akhir. Selalu tutup berkas agar data tersimpan utuh.</p>`,
+q:["Fungsi EOF dipakai untuk memeriksa...",["Awal berkas","Akhir berkas","Nama berkas","Ukuran berkas"],1]},
+{id:"9-1",b:2,t:"9.1 Basis Data",h:`
+<p><b>Basis data</b> adalah kumpulan data terstruktur. Istilah pada tabel: <b>tabel</b>, <b>rekaman/record</b> (baris), <b>kolom/field</b>, dan <b>kunci utama (primary key)</b> yang unik untuk tiap rekaman.</p>
+<div class="tbl"><table><tr><th>IDSiswa (PK)</th><th>Nama</th><th>Kelas</th><th>Nilai</th></tr><tr><td>101</td><td>Andi</td><td>10A</td><td>85</td></tr><tr><td>102</td><td>Sari</td><td>10B</td><td>92</td></tr><tr><td>103</td><td>Budi</td><td>10A</td><td>78</td></tr></table></div>
+<p>Tipe data field: teks, karakter, boolean, bilangan bulat, real, tanggal/waktu.</p>
+<h3>SQL</h3><pre>SELECT Nama, Nilai
+FROM Siswa
+WHERE Kelas = '10A'
+ORDER BY Nilai DESC;
+
+SELECT COUNT(*) FROM Siswa WHERE Nilai > 80;
+SELECT SUM(Nilai) FROM Siswa;</pre>
+<p>Pada contoh, kueri pertama menampilkan Andi (85) lalu Budi (78); kueri kedua menghasilkan 2. <code>ASC</code> menaik (bawaan), <code>DESC</code> menurun.</p>`,
+q:["Kolom yang nilainya unik untuk setiap rekaman disebut...",["Field biasa","Kunci utama","Kueri","Indeks array"],1]},
+{id:"10-1",b:3,t:"10.1 Simbol Gerbang Logika",h:`
+<p>Gerbang logika menerima masukan biner (0/1) dan memberi satu keluaran. Enam gerbang standar:</p>
+<div class="tbl"><table><tr><th>Gerbang</th><th>Masukan</th><th>Ciri bentuk simbol</th></tr><tr><td>NOT</td><td>1</td><td>Segitiga dengan lingkaran kecil di keluaran</td></tr><tr><td>AND</td><td>2</td><td>Sisi belakang lurus, depan melengkung (D)</td></tr><tr><td>OR</td><td>2</td><td>Belakang melengkung, depan runcing</td></tr><tr><td>NAND</td><td>2</td><td>AND + lingkaran di keluaran</td></tr><tr><td>NOR</td><td>2</td><td>OR + lingkaran di keluaran</td></tr><tr><td>XOR</td><td>2</td><td>OR dengan garis lengkung ganda di masukan</td></tr></table></div>
+<div class="box">Lingkaran kecil = inversi (kebalikan). NAND = NOT AND, NOR = NOT OR.</div>`,
+q:["Gerbang yang diperoleh dengan membalik keluaran gerbang OR adalah...",["NAND","NOR","XOR","NOT"],1]},
+{id:"10-2",b:3,t:"10.2 Fungsi Enam Gerbang Logika",w:"tt2",h:`
+<div class="tbl"><table><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<ul><li><b>NOT</b>: membalik (0→1, 1→0).</li><li><b>AND</b>: 1 jika <i>semua</i> masukan 1.</li><li><b>OR</b>: 1 jika <i>minimal satu</i> masukan 1.</li><li><b>NAND</b>: kebalikan AND. <b>NOR</b>: kebalikan OR.</li><li><b>XOR</b>: 1 jika masukan <i>berbeda</i>.</li></ul>
+<h3>Coba Sendiri</h3><select id="ga"><option>AND</option><option>OR</option><option>NAND</option><option>NOR</option><option>XOR</option></select> A <select id="gx"><option>0</option><option>1</option></select> B <select id="gy"><option>0</option><option>1</option></select><div class="out" id="go"></div>`,
+q:["Gerbang XOR menghasilkan 1 bila...",["Kedua masukan 1","Kedua masukan 0","Masukan berbeda","Salah satu masukan 0 dan lainnya 0"],2]},
+{id:"10-3",b:3,t:"10.3 Rangkaian Logika, Ekspresi, Tabel Kebenaran, dan Pernyataan Masalah",w:"tt3",h:`
+<h3>Ekspresi Logika</h3><p>Rangkaian dituliskan sebagai ekspresi, mis. <code>X = (A AND B) OR (NOT C)</code>. Hitung dari dalam kurung keluar; untuk <i>n</i> masukan tabel kebenaran punya 2<sup>n</sup> baris.</p>
+<h3>Dari Pernyataan Masalah ke Rangkaian</h3><div class="box"><b>Masalah:</b> Alarm (X) berbunyi jika sensor pintu (A) aktif <i>dan</i> sistem dalam mode jaga (B), atau jika tombol darurat (C) ditekan.<br><b>Ekspresi:</b> <code>X = (A AND B) OR C</code></div>
+<p>Langkah: (1) tentukan masukan dan keluaran, (2) ubah kata <i>dan / atau / tidak</i> menjadi AND / OR / NOT, (3) susun ekspresi, (4) gambar rangkaian, (5) buat tabel kebenaran dan cek terhadap pernyataan.</p>
+<h3>Coba Sendiri: Pembuat Tabel Kebenaran</h3><p>Gunakan A, B, C, AND, OR, NOT, XOR, dan kurung. Beri kurung pada tiap operasi.</p>
+<input id="te" value="(A AND B) OR C" style="width:100%"><button class="b" id="tg" style="margin-top:8px">Buat Tabel</button><div class="tbl"><div id="tt"></div></div>`,
+q:["Tabel kebenaran dengan 3 masukan memiliki berapa baris?",["3","6","8","9"],2]}
+];
+const B=["Bab 7 · Perancangan Algoritma dan Pemecahan Masalah","Bab 8 · Pemrograman","Bab 9 · Basis Data","Bab 10 · Logika Boolean"];
+const $=i=>document.getElementById(i);
+let cur=0;
+function nav(){let h="";B.forEach((n,bi)=>{h+=`<div class="bab">${n}</div><div class="chips">`;T.forEach((t,i)=>{if(t.b===bi)h+=`<button class="chip${i===cur?" on":""}" data-i="${i}">${t.t.split(" ")[0]}</button>`});h+="</div>"});$("nav").innerHTML=h;
+$("nav").querySelectorAll(".chip").forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;try{location.hash="t"+T[i].id}catch(e){}render();window.scrollTo(0,0)}
+function render(){const t=T[cur];nav();
+$("c").innerHTML=`<div class="tag">${B[t.b]}</div><h2>${t.t}</h2>${t.h}
+<h3>Kuis Cepat</h3><div class="q"><b>${t.q[0]}</b>${t.q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}<div class="out" id="qr"></div></div>
+<div class="pn"><button id="pv" ${cur===0?"disabled":""}>← Sebelumnya</button><button id="nx" ${cur===T.length-1?"disabled":""}>Berikutnya →</button></div>`;
+$("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);
+const qs=$("c").querySelectorAll(".q button");qs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===t.q[2];qs.forEach(x=>x.disabled=true);qs[t.q[2]].classList.add("ok");if(!ok)b.classList.add("no");$("qr").textContent=ok?"Benar!":"Belum tepat. Jawaban yang benar ditandai hijau."});
+if(W[t.w])W[t.w]()}
+const W={
+tr(){$("tb").onclick=()=>{const n=Math.max(1,Math.min(10,+$("tn").value||1));let tot=0,r="<table><tr><th>i</th><th>total</th></tr><tr><td>-</td><td>0</td></tr>";for(let i=1;i<=n;i++){tot+=i;r+=`<tr><td>${i}</td><td>${tot}</td></tr>`}$("to").innerHTML=r+`</table><p>Keluaran: ${tot} (jumlah 1 sampai ${n})</p>`};$("tb").click()},
+tt2(){const f=()=>{const a=+$("gx").value,b=+$("gy").value,g=$("ga").value;const v={AND:a&b,OR:a|b,NAND:1-(a&b),NOR:1-(a|b),XOR:a^b}[g];$("go").textContent=`${a} ${g} ${b} = ${v}`};["ga","gx","gy"].forEach(i=>$(i).onchange=f);f()},
+tt3(){$("tg").onclick=()=>{let e=$("te").value.toUpperCase();const s=e.replace(/\bNOT\b/g,"!").replace(/\bAND\b/g,"&&").replace(/\bOR\b/g,"||").replace(/\bXOR\b/g,"!==");if(!/^[ABC()!&|=\s]+$/.test(s)){$("tt").textContent="Ekspresi tidak valid. Pakai A, B, C, AND, OR, NOT, XOR.";return}let r="<table><tr><th>A</th><th>B</th><th>C</th><th>X</th></tr>";try{for(let i=0;i<8;i++){const A=!!(i&4),B=!!(i&2),C=!!(i&1);const x=new Function("A","B","C","return !!("+s+")")(A,B,C);r+=`<tr><td>${+A}</td><td>${+B}</td><td>${+C}</td><td><b>${+x}</b></td></tr>`}$("tt").innerHTML=r+"</table>"}catch(err){$("tt").textContent="Ekspresi tidak valid. Periksa kurungnya."}};$("tg").click()}};
+const h=(location.hash||"").replace("#t","");const ix=T.findIndex(t=>t.id===h);if(ix>=0)cur=ix;
+window.addEventListener("hashchange",()=>{const i=T.findIndex(t=>"t"+t.id===location.hash.slice(1));if(i>=0&&i!==cur){cur=i;render()}});
+render();
+</script></body></html>
