@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logika Matematika dan Algoritma Transaksi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5F1;--ink:#12231F;--panel:#fff;--accent:#0E6B5C;--on:#fff;--gold:#B9801A;--line:#CBD6CF;--muted:#52645D;--ok:#1B7F4B;--bad:#B3312B;--tint:#E3EEE8;
+--h:"Bricolage Grotesque","Trebuchet MS",sans-serif;--b:"Figtree","Segoe UI",sans-serif;--m:"JetBrains Mono",Consolas,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1715;--ink:#E6EFEA;--panel:#15241F;--accent:#4FD1B4;--on:#08201A;--gold:#F0BD4A;--line:#2A3D36;--muted:#9DB2A9;--ok:#5FD08F;--bad:#FF8A80;--tint:#1B2E28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1715;--ink:#E6EFEA;--panel:#15241F;--accent:#4FD1B4;--on:#08201A;--gold:#F0BD4A;--line:#2A3D36;--muted:#9DB2A9;--ok:#5FD08F;--bad:#FF8A80;--tint:#1B2E28;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--b)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:30}
+nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap;font-weight:500;font-size:15px}
+nav a.on{background:var(--accent);color:var(--on)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:40}
+header{max-width:900px;margin:0 auto;padding:56px 20px 24px}
+h1{font:800 clamp(2rem,6vw,3.4rem)/1.1 var(--h);margin:0 0 12px;letter-spacing:-.02em}
+h2{font:700 1.7rem/1.2 var(--h);margin:0 0 14px}
+h3{font:700 1.15rem var(--h);margin:20px 0 8px}
+.lead{color:var(--muted);max-width:60ch}
+.formula{font:600 1.05rem var(--m);background:var(--tint);border-left:4px solid var(--accent);padding:12px 16px;border-radius:6px;margin:16px 0;overflow-x:auto}
+main{max-width:900px;margin:0 auto;padding:0 20px 60px}
+section{padding:28px 0;border-top:1px solid var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:center}
+th{background:var(--tint)}
+td.l,th.l{text-align:left}
+.wrap{overflow-x:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+button,.btn{font:500 15px var(--b);cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px}
+button:hover{border-color:var(--accent)}
+button.on,button.pri{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text],input[type=number],input[type=password]{font:15px var(--m);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+label{display:block;font-size:14px;color:var(--muted);margin:8px 0 4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.T{color:var(--ok);font-weight:700}.F{color:var(--bad);font-weight:700}
+.pane{display:none}.pane.on{display:block}
+pre{background:#0F1F1B;color:#D8EFE6;padding:14px;border-radius:8px;overflow-x:auto;font:14px/1.6 var(--m);margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:8px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:700}
+details>div{padding:0 16px 14px}
+.gate{display:grid;gap:6px;margin:10px 0}
+.gate label{display:flex;gap:10px;align-items:center;margin:0;color:var(--ink);font-size:16px}
+.verdict{font:800 1.3rem var(--h);padding:12px 16px;border-radius:8px;margin-top:10px}
+.verdict.T{background:color-mix(in srgb,var(--ok) 18%,transparent)}.verdict.F{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+#log{max-height:240px;overflow:auto;font:14px/1.6 var(--m)}
+.q{margin:16px 0}.q p{font-weight:700;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{font-size:15px;color:var(--muted);margin-top:4px}
+footer{text-align:center;color:var(--muted);padding:30px 20px;border-top:1px solid var(--line);font-size:14px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav">
+<a href="#tujuan">Tujuan</a><a href="#logika">Logika proposisi</a><a href="#tabel">Tabel kebenaran</a><a href="#algoritma">Algoritma</a><a href="#luhn">Digit pemeriksa</a><a href="#simulator">Simulator</a><a href="#kuis">Kuis</a>
+</nav>
+<header>
+<h1>Logika Matematika dan Algoritma Transaksi</h1>
+<p class="lead">Setiap transfer di aplikasi bank adalah keputusan logis: sistem menyetujui atau menolak berdasarkan syarat yang bisa ditulis sebagai proposisi. Modul ini mengubah aturan bisnis menjadi logika, lalu menjadi algoritma yang bisa diuji.</p>
+<div class="formula">Setuju(T) = PIN ∧ Saldo ∧ Aktif ∧ Limit</div>
+</header>
+<main>
+
+<section id="tujuan">
+<h2>Tujuan pembelajaran</h2>
+<div class="card">
+<ol>
+<li>Menyatakan aturan transaksi perbankan sebagai proposisi majemuk (¬, ∧, ∨, →, ↔).</li>
+<li>Menyusun tabel kebenaran dan menentukan tautologi, kontradiksi, atau ekuivalensi.</li>
+<li>Menulis algoritma transaksi yang atomik: validasi, debit, kredit, dan pencatatan.</li>
+<li>Menjelaskan invarian saldo dan digit pemeriksa (algoritma Luhn) dengan aritmetika modulo.</li>
+</ol>
+</div>
+</section>
+
+<section id="logika">
+<h2>Logika proposisi dalam aturan bank</h2>
+<div class="tabs" data-tabs>
+<button class="on" data-t="t1">Operator</button><button data-t="t2">Gerbang persetujuan</button><button data-t="t3">Implikasi OTP</button>
+</div>
+<div class="pane on" id="t1">
+<div class="wrap"><table>
+<tr><th>Simbol</th><th>Nama</th><th class="l">Contoh di perbankan</th></tr>
+<tr><td>¬p</td><td>Negasi</td><td class="l">Rekening tidak diblokir</td></tr>
+<tr><td>p ∧ q</td><td>Konjungsi</td><td class="l">PIN benar dan saldo cukup</td></tr>
+<tr><td>p ∨ q</td><td>Disjungsi</td><td class="l">Masuk dengan sidik jari atau PIN</td></tr>
+<tr><td>p → q</td><td>Implikasi</td><td class="l">Jika nominal melebihi Rp5.000.000, maka OTP wajib</td></tr>
+<tr><td>p ↔ q</td><td>Biimplikasi</td><td class="l">Transaksi sukses jika dan hanya jika semua syarat terpenuhi</td></tr>
+</table></div>
+</div>
+<div class="pane" id="t2">
+<p>Centang syarat yang terpenuhi. Perhatikan bahwa penolakan cukup terjadi karena satu syarat gagal (hukum De Morgan).</p>
+<div class="gate" id="gate">
+<label><input type="checkbox" checked> p: PIN benar</label>
+<label><input type="checkbox" checked> q: saldo cukup</label>
+<label><input type="checkbox" checked> r: rekening aktif</label>
+<label><input type="checkbox" checked> s: di bawah limit harian</label>
+</div>
+<div class="formula" id="gf"></div>
+<div class="verdict" id="gv"></div>
+</div>
+<div class="pane" id="t3">
+<p>Aturan: <b>jika nominal &gt; Rp5.000.000 maka OTP diminta</b>. Misal p = “nominal besar”, q = “OTP diminta”.</p>
+<div class="wrap"><table>
+<tr><th>p</th><th>q</th><th>p → q</th><th class="l">Keterangan</th></tr>
+<tr><td>B</td><td>B</td><td class="T">B</td><td class="l">Nominal besar, OTP diminta: aturan dipatuhi</td></tr>
+<tr><td>B</td><td>S</td><td class="F">S</td><td class="l">Nominal besar tanpa OTP: pelanggaran aturan</td></tr>
+<tr><td>S</td><td>B</td><td class="T">B</td><td class="l">Nominal kecil, OTP tetap diminta: tidak melanggar</td></tr>
+<tr><td>S</td><td>S</td><td class="T">B</td><td class="l">Nominal kecil tanpa OTP: aturan tidak berlaku</td></tr>
+</table></div>
+<p>Implikasi hanya salah pada satu baris: antesedennya benar dan konsekuennya salah. Ekuivalen dengan ¬p ∨ q.</p>
+</div>
+</section>
+
+<section id="tabel">
+<h2>Pembuat tabel kebenaran</h2>
+<p>Gunakan variabel <b>p, q, r</b> dan operator <code>!</code> (¬), <code>&amp;</code> (∧), <code>|</code> (∨), <code>-&gt;</code> (→), <code>&lt;-&gt;</code> (↔), serta tanda kurung.</p>
+<div class="card">
+<input type="text" id="expr" value="!(p&q) <-> (!p|!q)" aria-label="Ekspresi logika" spellcheck="false">
+<div class="tabs" style="margin-top:10px" id="presets">
+<button data-e="!(p&q) <-> (!p|!q)">De Morgan</button>
+<button data-e="(p->q) <-> (!p|q)">Implikasi</button>
+<button data-e="(p&q)->p">Penyederhanaan</button>
+<button data-e="p&!p">Kontradiksi</button>
+<button data-e="p&(q|r)">Distributif sebagian</button>
+</div>
+<button class="pri" id="go">Buat tabel</button>
+<div id="tt" class="wrap" style="margin-top:12px"></div>
+<div id="ttv" class="fb"></div>
+</div>
+</section>
+
+<section id="algoritma">
+<h2>Algoritma transaksi</h2>
+<p>Transfer memindahkan nilai, bukan menciptakannya. Karena itu algoritma harus menjaga satu aturan: jumlah debit selalu sama dengan jumlah kredit.</p>
+<pre>fungsi TRANSFER(asal, tujuan, nominal, pin):
+  biaya ← 2500
+  jika ¬(pin_benar ∧ aktif ∧ nominal &gt; 0) maka TOLAK
+  jika saldo[asal] &lt; nominal + biaya maka TOLAK
+  jika terpakai_hari_ini + nominal &gt; limit maka TOLAK
+  mulai_atomik
+     saldo[asal]   ← saldo[asal] − (nominal + biaya)
+     saldo[tujuan] ← saldo[tujuan] + nominal
+     saldo[kas]    ← saldo[kas] + biaya
+     catat(ID unik, waktu, nominal)
+  selesai_atomik
+  kembalikan SUKSES</pre>
+<details><summary>Mengapa harus atomik?</summary><div>Jika sistem mati setelah debit tetapi sebelum kredit, uang nasabah hilang. Blok atomik menjamin semua langkah terjadi atau tidak ada yang terjadi. Dalam logika: <i>debit ↔ kredit</i> harus selalu benar.</div></details>
+<details><summary>Invarian: apa yang tidak boleh berubah?</summary><div>Total saldo asal + tujuan + kas bank tetap sama sebelum dan sesudah transaksi: <b>Σ saldo<sub>sebelum</sub> = Σ saldo<sub>sesudah</sub></b>. Invarian ini dapat dicek otomatis setelah setiap transaksi.</div></details>
+<details><summary>Idempotensi: bagaimana jika tombol ditekan dua kali?</summary><div>Setiap permintaan membawa ID unik. Sebelum memproses, sistem memeriksa: jika ID sudah ada di catatan, kembalikan hasil lama tanpa mendebit lagi. Kondisi <i>ID ∈ catatan → tolak duplikat</i> adalah implikasi sederhana.</div></details>
+<details><summary>Urutan validasi dan hubungan pendek (short-circuit)</summary><div>Karena p ∧ q salah bila p salah, sistem boleh berhenti di syarat pertama yang gagal. Letakkan syarat murah (PIN) sebelum syarat mahal (cek saldo ke basis data) agar hemat sumber daya.</div></details>
+</section>
+
+<section id="luhn">
+<h2>Digit pemeriksa dan aritmetika modulo</h2>
+<p>Nomor kartu dilindungi digit terakhir yang dihitung dengan algoritma Luhn: dari kanan, gandakan setiap digit kedua (kurangi 9 jika hasil &gt; 9), jumlahkan semuanya, lalu nomor valid bila jumlah ≡ 0 (mod 10).</p>
+<div class="card">
+<label for="lu">Nomor uji (hanya angka)</label>
+<input type="text" id="lu" value="4539578763621486" inputmode="numeric" maxlength="19">
+<div class="wrap" id="lt" style="margin-top:12px"></div>
+<div class="verdict" id="lv"></div>
+</div>
+</section>
+
+<section id="simulator">
+<h2>Simulator transfer</h2>
+<p>Coba kirim uang dari rekening A ke B. PIN benar: <code>1234</code>. Limit harian Rp2.000.000, biaya Rp2.500 masuk ke kas bank.</p>
+<div class="card">
+<div class="row">
+<div><label for="amt">Nominal (Rp)</label><input type="number" id="amt" value="500000" min="0" step="1000"></div>
+<div><label for="pin">PIN</label><input type="password" id="pin" value="1234" inputmode="numeric" maxlength="6"></div>
+<div><label for="act">Status rekening</label><select id="act" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px var(--b)"><option value="1">Aktif</option><option value="0">Diblokir</option></select></div>
+</div>
+<p style="margin:12px 0 0"><button class="pri" id="send">Kirim</button> <button id="reset">Atur ulang</button></p>
+<div class="wrap" style="margin-top:12px"><table id="bal"></table></div>
+<div class="verdict" id="sv" style="display:none"></div>
+<h3>Catatan pemeriksaan</h3>
+<div id="log" class="card" style="margin:0"></div>
+</div>
+</section>
+
+<section id="kuis">
+<h2>Kuis</h2>
+<div id="quiz"></div>
+<div class="verdict T" id="score" style="display:none"></div>
+</section>
+</main>
+<footer>Modul Workshop Perbankan Digital dan Teknologi Finansial<br>Martin Bernard, M.Pd. · IKIP Siliwangi</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+/* Navigasi, progres, tab */
+const links=$$("#nav a"),secs=$$("main section");
+addEventListener("scroll",()=>{const h=document.documentElement;$("#bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"});
+secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"}).observe(s));
+$$("[data-tabs] button").forEach(b=>b.onclick=()=>{$$("[data-tabs] button").forEach(x=>x.classList.toggle("on",x===b));$$(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t))});
+/* Gerbang persetujuan */
+const gate=()=>{const v=$$("#gate input").map(c=>c.checked),all=v.every(Boolean),n=["¬p","¬q","¬r","¬s"].filter((_,i)=>!v[i]);
+$("#gf").innerHTML="p ∧ q ∧ r ∧ s = "+(all?"B":"S")+"<br>Tolak = "+(n.length?n.join(" ∨ ")+" = B":"¬p ∨ ¬q ∨ ¬r ∨ ¬s = S");
+const e=$("#gv");e.className="verdict "+(all?"T":"F");e.textContent=all?"Transaksi disetujui":"Transaksi ditolak"};
+$$("#gate input").forEach(c=>c.onchange=gate);gate();
+/* Parser logika */
+function parse(src){const s=src.replace(/\s+/g,"");let i=0;
+const bi=()=>{let l=imp();while(s.startsWith("<->",i)){i+=3;const a=l,b=imp();l=e=>a(e)===b(e)}return l};
+const imp=()=>{const l=or();if(s.startsWith("->",i)){i+=2;const b=imp();return e=>!l(e)||b(e)}return l};
+const or=()=>{let l=and();while(s[i]==="|"){i++;const a=l,b=and();l=e=>a(e)||b(e)}return l};
+const and=()=>{let l=not();while(s[i]==="&"){i++;const a=l,b=not();l=e=>a(e)&&b(e)}return l};
+const not=()=>{const c=s[i];if(c==="!"){i++;const a=not();return e=>!a(e)}
+if(c==="("){i++;const a=bi();if(s[i]!==")")throw 0;i++;return a}
+if(c&&"pqr".includes(c)){i++;return e=>e[c]}throw 0};
+const f=bi();if(i!==s.length)throw 0;return f}
+function table(){const src=$("#expr").value;let f;
+try{f=parse(src)}catch(x){$("#tt").innerHTML="";$("#ttv").textContent="Ekspresi tidak valid. Periksa tanda kurung dan operator.";return}
+const vs=["p","q","r"].filter(v=>src.includes(v)),n=vs.length;
+if(!n){$("#ttv").textContent="Gunakan minimal satu variabel (p, q, atau r).";return}
+let h="<table><tr>"+vs.map(v=>"<th>"+v+"</th>").join("")+"<th>Hasil</th></tr>",t=0;
+for(let k=(1<<n)-1;k>=0;k--){const e={};vs.forEach((v,j)=>e[v]=!!(k>>(n-1-j)&1));const r=f(e);t+=r;
+h+="<tr>"+vs.map(v=>"<td>"+(e[v]?"B":"S")+"</td>").join("")+"<td class='"+(r?"T":"F")+"'>"+(r?"B":"S")+"</td></tr>"}
+$("#tt").innerHTML=h+"</table>";const m=1<<n;
+$("#ttv").innerHTML="<b>"+(t===m?"Tautologi: selalu benar. Jika bentuknya A ↔ B, maka A dan B ekuivalen.":t===0?"Kontradiksi: selalu salah.":"Kontingensi: benar pada "+t+" dari "+m+" baris.")+"</b>"}
+$("#go").onclick=table;$("#expr").onkeydown=e=>e.key==="Enter"&&table();
+$$("#presets button").forEach(b=>b.onclick=()=>{$("#expr").value=b.dataset.e;table()});table();
+/* Luhn */
+function luhn(){const d=$("#lu").value.replace(/\D/g,"");if(d.length<2){$("#lt").innerHTML="";$("#lv").className="verdict F";$("#lv").textContent="Masukkan minimal 2 digit";return}
+let sum=0,r1="<tr><th class='l'>Posisi dari kanan</th>",r2="<tr><th class='l'>Digit</th>",r3="<tr><th class='l'>Setelah aturan</th>";
+for(let i=d.length-1,p=1;i>=0;i--,p++){let x=+d[i],y=x;if(p%2===0){y=x*2;if(y>9)y-=9}sum+=y;r1+="<td>"+p+"</td>";r2+="<td>"+x+"</td>";r3+="<td><b>"+y+"</b></td>"}
+$("#lt").innerHTML="<table>"+r1+"</tr>"+r2+"</tr>"+r3+"</tr></table>";const ok=sum%10===0;
+$("#lv").className="verdict "+(ok?"T":"F");$("#lv").textContent="Jumlah = "+sum+", "+sum+" mod 10 = "+sum%10+(ok?" → valid":" → tidak valid")}
+$("#lu").oninput=luhn;luhn();
+/* Simulator */
+const FEE=2500,LIM=2000000;let acc,used,seq;
+function reset(){acc={A:5000000,B:1000000,K:0};used=0;seq=0;$("#log").innerHTML="Belum ada transaksi.";$("#sv").style.display="none";bal()}
+function bal(){const tot=acc.A+acc.B+acc.K;$("#bal").innerHTML="<tr><th>Rekening A</th><th>Rekening B</th><th>Kas bank</th><th>Total</th><th>Terpakai hari ini</th></tr><tr><td>"+rp(acc.A)+"</td><td>"+rp(acc.B)+"</td><td>"+rp(acc.K)+"</td><td><b>"+rp(tot)+"</b></td><td>"+rp(used)+"</td></tr>"}
+const mark=b=>"<span class='"+(b?"T":"F")+"'>"+(b?"B":"S")+"</span>";
+function send(){const amt=Math.floor(+$("#amt").value||0),pin=$("#pin").value==="1234",act=$("#act").value==="1";
+const p=pin&&act&&amt>0,q=acc.A>=amt+FEE,r=used+amt<=LIM,ok=p&&q&&r,before=acc.A+acc.B+acc.K;seq++;
+let h="<b>#"+seq+" Transfer "+rp(amt)+"</b><br>p (PIN benar ∧ aktif ∧ nominal &gt; 0): "+mark(p)+"<br>q (saldo ≥ nominal + biaya): "+mark(q)+"<br>r (terpakai + nominal ≤ limit): "+mark(r)+"<br>p ∧ q ∧ r = "+mark(ok)+"<br>";
+if(ok){acc.A-=amt+FEE;acc.B+=amt;acc.K+=FEE;used+=amt;h+="Debit A "+rp(amt+FEE)+", kredit B "+rp(amt)+", kredit kas "+rp(FEE)+".<br>Invarian total: "+(before===acc.A+acc.B+acc.K?"<span class='T'>terjaga</span>":"<span class='F'>rusak</span>")}
+else h+="Ditolak, saldo tidak berubah. Syarat gagal: "+[!p&&"p",!q&&"q",!r&&"r"].filter(Boolean).join(", ");
+$("#log").innerHTML=h+"<hr>"+($("#log").innerHTML.startsWith("Belum")?"":$("#log").innerHTML);
+const v=$("#sv");v.style.display="block";v.className="verdict "+(ok?"T":"F");v.textContent=ok?"Transaksi berhasil":"Transaksi ditolak";bal()}
+$("#send").onclick=send;$("#reset").onclick=reset;reset();
+/* Kuis */
+const Q=[["Rekening tidak diblokir dan PIN benar. Operator yang tepat untuk menghubungkan keduanya agar transaksi boleh jalan adalah…",["Disjungsi (∨)","Konjungsi (∧)","Negasi (¬)","Biimplikasi (↔)"],1,"Kedua syarat harus terpenuhi sekaligus, jadi digunakan konjungsi."],
+["Pernyataan “jika nominal > Rp5 juta maka OTP diminta” bernilai salah hanya ketika…",["Nominal besar dan OTP diminta","Nominal kecil dan OTP tidak diminta","Nominal besar dan OTP tidak diminta","Nominal kecil dan OTP diminta"],2,"Implikasi salah hanya jika anteseden benar dan konsekuen salah."],
+["Menurut De Morgan, ¬(PIN ∧ Saldo) ekuivalen dengan…",["¬PIN ∧ ¬Saldo","¬PIN ∨ ¬Saldo","PIN ∨ Saldo","PIN → Saldo"],1,"Negasi konjungsi menjadi disjungsi dari negasi: penolakan cukup karena satu syarat gagal."],
+["Dalam transfer, mengapa debit dan kredit dibungkus blok atomik?",["Agar proses lebih cepat","Agar semua langkah terjadi atau tidak sama sekali","Agar nominal bertambah","Agar PIN tidak perlu diperiksa"],1,"Atomisitas mencegah uang hilang bila sistem gagal di tengah proses."],
+["Jumlah digit Luhn suatu nomor adalah 70. Nomor tersebut…",["Valid, karena 70 mod 10 = 0","Tidak valid, karena 70 > 9","Valid, karena 70 genap","Tidak valid, karena 70 habis dibagi 7"],0,"Luhn valid jika jumlah ≡ 0 (mod 10), dan 70 = 7 × 10."]];
+let got=0,done=0;
+$("#quiz").innerHTML=Q.map((q,i)=>"<div class='q card'><p>"+(i+1)+". "+q[0]+"</p>"+q[1].map((o,j)=>"<button class='opt' data-i='"+i+"' data-j='"+j+"'>"+o+"</button>").join("")+"<div class='fb'></div></div>").join("");
+$$(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j,box=b.parentElement;if(box.dataset.d)return;box.dataset.d=1;done++;
+const ok=j===Q[i][2];got+=ok;b.classList.add(ok?"right":"wrong");if(!ok)box.querySelector("[data-j='"+Q[i][2]+"']").classList.add("right");
+box.querySelector(".fb").textContent=(ok?"Benar. ":"Belum tepat. ")+Q[i][3];
+if(done===Q.length){const s=$("#score");s.style.display="block";s.textContent="Skor kamu: "+got+" dari "+Q.length}});
+</script>
+</body>
+</html>
